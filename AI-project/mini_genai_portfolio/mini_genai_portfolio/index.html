@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini GenAI Portfolio</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="browser">
+      <div class="browser-top">
+        <div class="window-buttons">
+          <span></span><span></span><span></span>
+        </div>
+        <nav class="tabs" aria-label="portfolio tabs">
+          <button class="tab active" data-tab="chat">Mini Chat</button>
+          <button class="tab" data-tab="write">문장 생성</button>
+          <button class="tab" data-tab="summarize">요약</button>
+          <button class="tab" data-tab="about">원리</button>
+          <button class="tab" data-tab="roadmap">공부 로드맵</button>
+        </nav>
+      </div>
+
+      <div class="address-bar">
+        <span>https://my-ai-portfolio.local/</span>
+      </div>
+
+      <section class="content">
+        <article id="chat" class="panel active">
+          <h1>Mini Chat</h1>
+          <p class="muted">
+            외부 API 없이 브라우저 안에서 작동하는 작은 생성형 AI 데모입니다.
+            입력 문장과 기본 말뭉치를 바탕으로 n-gram 언어 모델이 다음 단어를 확률적으로 선택합니다.
+          </p>
+          <div class="chat-box" id="chatLog"></div>
+          <form id="chatForm" class="row">
+            <input id="chatInput" placeholder="예: 나의 포트폴리오를 소개해줘" autocomplete="off" />
+            <button type="submit">전송</button>
+          </form>
+        </article>
+
+        <article id="write" class="panel">
+          <h1>문장 생성기</h1>
+          <p class="muted">주제어를 넣으면 말뭉치 기반으로 짧은 소개 문장을 생성합니다.</p>
+          <textarea id="seedText" rows="4" placeholder="예: 생성형 AI 포트폴리오, 웹사이트 탭, 실험 기록"></textarea>
+          <div class="row">
+            <button id="generateBtn">생성하기</button>
+            <button id="clearBtn" class="secondary">초기화</button>
+          </div>
+          <pre id="generatedText" class="output"></pre>
+        </article>
+
+        <article id="summarize" class="panel">
+          <h1>간단 요약기</h1>
+          <p class="muted">
+            문장을 나누고 자주 등장하는 핵심어 점수로 중요한 문장을 고르는 추출식 요약 데모입니다.
+          </p>
+          <textarea id="summaryInput" rows="8" placeholder="요약할 글을 붙여 넣으세요."></textarea>
+          <div class="row">
+            <button id="summaryBtn">3문장 요약</button>
+          </div>
+          <ol id="summaryOutput" class="summary-list"></ol>
+        </article>
+
+        <article id="about" class="panel">
+          <h1>이 프로젝트의 AI 원리</h1>
+          <div class="cards">
+            <section class="card">
+              <h2>1. 토큰화</h2>
+              <p>문장을 단어 단위 토큰으로 분리합니다. 실제 LLM은 더 정교한 subword 토큰화를 사용합니다.</p>
+            </section>
+            <section class="card">
+              <h2>2. n-gram 확률</h2>
+              <p>직전 두 단어를 보고 다음 단어 후보의 빈도를 세어 확률적으로 선택합니다.</p>
+            </section>
+            <section class="card">
+              <h2>3. 생성</h2>
+              <p>선택된 단어를 다시 문맥에 붙이고, 이 과정을 반복해 새 문장을 만듭니다.</p>
+            </section>
+            <section class="card">
+              <h2>4. 실제 LLM과의 차이</h2>
+              <p>이 데모는 학습 가능한 대규모 Transformer가 아니라 포트폴리오용 ‘작은 생성형 모델’입니다.</p>
+            </section>
+          </div>
+        </article>
+
+        <article id="roadmap" class="panel">
+          <h1>공부 로드맵</h1>
+          <ol class="roadmap">
+            <li><strong>컴퓨터과학 기초</strong>: 문제분해, 자료구조, 알고리즘</li>
+            <li><strong>웹 프론트엔드</strong>: HTML/CSS/JavaScript, React식 컴포넌트 사고</li>
+            <li><strong>백엔드/API</strong>: REST API, 서버-클라이언트 구조, 배포</li>
+            <li><strong>딥러닝 기초</strong>: 신경망, 손실함수, 학습 루프</li>
+            <li><strong>NLP/Transformer</strong>: attention, Transformer, 사전학습 모델 활용</li>
+          </ol>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
